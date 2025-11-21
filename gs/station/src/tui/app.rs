@@ -66,7 +66,7 @@ impl App {
                 .stderr(Stdio::piped())
                 .pre_exec(|| {
                     // equivalent to C setsid()
-                    nix::unistd::setsid().map_err(std::io::Error::other)?;
+                    nix::unistd::setsid()?;
                     Ok(())
                 })
                 .spawn()
